@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prenota il tuo test di guida</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,Arial,sans-serif;color:#1d2433;background:#f5f7fb}
+header{background:#1f4fd8;color:#fff;text-align:center;padding:72px 20px}
+header h1{margin:0 0 12px;font-size:2.2rem}header p{margin:0 0 24px;font-size:1.1rem;opacity:.9}
+.btn{display:inline-block;background:#ffc400;color:#1d2433;border:0;border-radius:8px;padding:14px 28px;font-size:1rem;font-weight:700;text-decoration:none;cursor:pointer}
+.stats{display:flex;gap:16px;flex-wrap:wrap;justify-content:center;max-width:900px;margin:-30px auto 0;padding:0 16px}
+.box{flex:1 1 220px;background:#fff;border-radius:12px;padding:24px;text-align:center;box-shadow:0 4px 14px rgba(0,0,0,.08)}
+.box b{display:block;font-size:2rem;color:#1f4fd8}
+section{max-width:520px;margin:48px auto;padding:0 16px}
+form{background:#fff;border-radius:12px;padding:24px;box-shadow:0 4px 14px rgba(0,0,0,.08)}
+label{display:block;margin:14px 0 6px;font-weight:600}
+select,input{width:100%;padding:12px;border:1px solid #cbd3e1;border-radius:8px;font-size:1rem}
+form .btn{width:100%;margin-top:20px}
+#ok{display:none;margin-top:16px;padding:14px;background:#e3f6e8;border-radius:8px;color:#146c2e}
+footer{text-align:center;color:#6b7690;font-size:.85rem;padding:24px}
+</style>
+</head>
+<body>
+<header>
+<h1>Prenota il tuo test di guida</h1>
+<p>Scegli sede, istruttore e orario in meno di un minuto.</p>
+<a class="btn" href="#prenota">Prenota ora</a>
+</header>
+<div class="stats">
+<div class="box"><b>1.250</b>esami superati</div>
+<div class="box"><b>92%</b>promossi al primo tentativo</div>
+<div class="box"><b>12</b>istruttori esperti</div>
+</div>
+<section id="prenota">
+<form id="f">
+<label for="s">Sede</label>
+<select id="s"><option>Torino Centro</option><option>Torino Lingotto</option><option>Moncalieri</option></select>
+<label for="i">Istruttore</label>
+<select id="i"><option>Marco Rossi</option><option>Giulia Bianchi</option><option>Luca Verdi</option></select>
+<label for="d">Data</label>
+<input id="d" type="date" required>
+<label for="o">Orario</label>
+<select id="o"><option>09:00</option><option>11:00</option><option>14:30</option><option>16:30</option></select>
+<button class="btn" type="submit">Conferma prenotazione</button>
+<div id="ok"></div>
+</form>
+</section>
+<footer>Pagina dimostrativa: dati di prova, nessuna prenotazione reale.</footer>
+<script>
+document.getElementById('f').addEventListener('submit',function(e){e.preventDefault();
+var v=function(i){return document.getElementById(i).value};
+var ok=document.getElementById('ok');
+ok.style.display='block';
+ok.textContent='Prenotazione simulata: '+v('s')+', con '+v('i')+', il '+v('d')+' alle '+v('o')+'.';});
+</script>
+</body>
+</html>
